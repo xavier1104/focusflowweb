@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusFlow｜目標里程碑</title>
+<style>
+:root{--bg:#f5f7f4;--panel:#fff;--ink:#202a24;--muted:#78837b;--line:#e7ece7;--green:#26845b;--green2:#e8f4ed;--lime:#d9eddf;--shadow:0 12px 35px rgba(34,64,45,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC",system-ui,-apple-system,sans-serif}
+button,input{font:inherit}.app{max-width:1180px;margin:auto;padding:28px 24px 60px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}.brand{display:flex;gap:11px;align-items:center;font-weight:800;font-size:20px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:20px}.header-right{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}.avatar{width:34px;height:34px;border-radius:50%;background:#dcebe1;color:var(--green);display:grid;place-items:center;font-weight:700}
+.welcome{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px;gap:20px}.eyebrow{font-size:12px;color:var(--green);font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.welcome h1{font-size:30px;margin:7px 0 6px;letter-spacing:-1px}.welcome p{margin:0;color:var(--muted);font-size:14px}.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--green);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 5px 12px #26845b25}.btn:hover{filter:brightness(.95)}.btn.light{background:#fff;color:var(--green);border:1px solid var(--line);box-shadow:none}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);gap:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.main-panel{padding:24px}.side{display:flex;flex-direction:column;gap:18px}.side .panel{padding:21px}
+.goal-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.goal-top h2{font-size:21px;margin:5px 0 7px}.goal-top p{font-size:13px;color:var(--muted);margin:0}.tag{display:inline-flex;background:var(--green2);color:var(--green);font-size:11px;padding:5px 9px;border-radius:20px;font-weight:800}.edit{border:1px solid var(--line);background:#fff;color:#59665e;padding:8px 11px;border-radius:9px;cursor:pointer;font-size:12px}
+.progress-area{margin:25px 0 26px;padding:18px;background:#f8faf8;border-radius:14px}.progress-line{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px}.progress-line strong{font-size:28px;color:var(--green)}.progress-line span{font-size:12px;color:var(--muted)}.bar{height:9px;border-radius:20px;background:#e5ece7;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#26845b,#75b78d);border-radius:20px;transition:width .25s}.stats{display:flex;gap:25px;margin-top:13px}.stat{font-size:12px;color:var(--muted)}.stat b{color:var(--ink);font-size:14px;margin-right:4px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}.section-heading h3{font-size:15px;margin:0}.section-heading span{font-size:12px;color:var(--muted)}
+.milestone{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}.mile-head{padding:16px;display:flex;align-items:center;gap:13px;cursor:pointer}.mile-icon{width:37px;height:37px;border-radius:12px;background:var(--green2);display:grid;place-items:center;color:var(--green);font-size:17px;flex-shrink:0}.mile-info{flex:1;min-width:0}.mile-info h4{font-size:14px;margin:0 0 4px}.mile-info p{font-size:11px;color:var(--muted);margin:0}.mile-percent{text-align:right;font-size:13px;font-weight:800;min-width:40px}.mile-percent small{display:block;font-size:10px;font-weight:500;color:var(--muted);margin-top:3px}.chevron{color:#8b978f;font-size:17px}.mile-body{padding:0 16px 15px 66px;display:none}.milestone.open .mile-body{display:block}.mini-bar{height:5px;background:#edf1ed;border-radius:10px;margin-bottom:13px;overflow:hidden}.mini-bar i{display:block;height:100%;background:#65a980;border-radius:10px}.task{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13px;color:#46534a}.task input{accent-color:var(--green);width:16px;height:16px;cursor:pointer}.task.done span{text-decoration:line-through;color:#9aa49d}.task small{margin-left:auto;color:#a0aaa3;font-size:10px}
+.next-card{background:#173e2c;color:white;border-radius:17px;padding:21px;position:relative;overflow:hidden}.next-card:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff1c;border-radius:50%;right:-48px;top:-45px;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff05}.next-card .eyebrow{color:#a8d9b8}.next-card h3{font-size:17px;margin:11px 0 7px;line-height:1.5;position:relative;z-index:1}.next-card p{font-size:12px;color:#c2d7ca;margin:0 0 18px;position:relative;z-index:1}.next-card button{background:#fff;color:#205b3e;box-shadow:none;position:relative;z-index:1;font-size:12px;padding:9px 12px}
+.side-title{font-size:14px;font-weight:800;margin:0 0 17px}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{padding:13px;background:#f8faf8;border-radius:12px}.metric b{display:block;font-size:21px;margin-bottom:4px}.metric span{font-size:11px;color:var(--muted)}.tree-wrap{display:flex;align-items:center;justify-content:center;padding:5px 0 12px}.tree{width:100%;max-width:220px;height:150px}.tree-caption{text-align:center;font-size:12px;color:var(--muted);line-height:1.7}.tree-caption b{color:var(--green)}
+.tip{font-size:12px;color:var(--muted);line-height:1.8;margin:0}.tip b{color:var(--ink)}
+.modal-backdrop{position:fixed;inset:0;background:#10231966;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.modal-backdrop.show{display:flex}.modal{background:#fff;border-radius:18px;padding:24px;width:min(420px,100%);box-shadow:0 20px 60px #0002}.modal h3{margin:0 0 8px}.modal p{font-size:13px;color:var(--muted);line-height:1.6}.modal input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0 16px}.modal-actions{display:flex;justify-content:flex-end;gap:9px}
+.vision{margin-bottom:20px;padding:20px 24px}.vision-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px}.vision-head h3{margin:0 0 4px;font-size:15px}.vision-head p{margin:0;font-size:12px;color:var(--muted)}
+.vision-grid{display:flex;gap:14px;overflow-x:auto;padding-bottom:4px}.vision-card{flex:0 0 190px;position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f8faf8}.vision-card .thumb{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.vision-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.vision-card input{width:100%;border:0;background:transparent;padding:9px 11px;font-size:12px;color:var(--ink)}.vision-remove{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:#102319b3;color:#fff;cursor:pointer}
+.vision-drop{flex:1;border:2px dashed #c9dccf;border-radius:14px;background:#f8faf8;color:var(--muted);padding:26px 16px;text-align:center;font-size:12px;line-height:1.8;cursor:pointer}.vision-drop b{display:block;color:var(--green);font-size:14px}.vision.dragging .vision-drop{border-color:var(--green);background:var(--green2)}.vision-status{font-size:12px;color:#a0522d;margin:10px 0 0;min-height:1em}
+.lightbox{position:fixed;inset:0;background:#102319e6;display:none;align-items:center;justify-content:center;padding:24px;z-index:10;cursor:zoom-out}.lightbox.show{display:flex}.lightbox img{max-width:100%;max-height:100%;border-radius:12px}
+.mile-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.edit.danger{color:#b0483a}.add-mile{width:100%;padding:13px;border:2px dashed #c9dccf;border-radius:14px;background:none;color:var(--green);font-weight:700;cursor:pointer}.empty-tasks{font-size:12px;color:var(--muted);padding:6px 0}.modal input,.modal select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0 16px;font:inherit;background:#fff}.modal [hidden]{display:none}
+.task label{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer;overflow-wrap:anywhere}.task input{flex-shrink:0}.task-btn{width:28px;height:28px;flex-shrink:0;border:0;border-radius:7px;background:none;color:#8b978f;cursor:pointer}.task-btn:hover{background:var(--green2);color:var(--green)}.task-btn:disabled{opacity:.25;cursor:default;background:none}
+.task .drag{cursor:grab;touch-action:none}.task.moving{background:var(--green2);border-radius:8px;outline:2px dashed #75b78d}body.sorting,body.sorting *{cursor:grabbing!important;user-select:none}.task-list:not(:empty)+.empty-tasks{display:none}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dates[hidden]{display:none}.dates label{font-size:12px;color:var(--muted)}.modal{max-height:calc(100vh - 40px);overflow-y:auto}.modal .form-error{color:#b0483a;margin:-6px 0 12px;min-height:1em}
+.when{display:block;font-size:11px;color:var(--muted);margin-top:3px}.when.late{color:#b0483a;font-weight:700}.when.warn{color:#9a6a12}.task label>span{min-width:0}.task.done span{text-decoration:none}.task.done .name{text-decoration:line-through}
+footer{text-align:center;color:#a0aaa3;font-size:11px;margin-top:25px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:25px}.app{padding:20px 14px 40px}.main-panel{padding:17px}.side{display:grid;grid-template-columns:1fr 1fr}.next-card{grid-column:1/-1}}
+@media(max-width:480px){.vision{padding:17px}.vision-head{align-items:flex-start;flex-direction:column}.vision-card{flex-basis:150px}.side{display:flex}.header-right .date{display:none}.stats{gap:13px;flex-wrap:wrap}.mile-body{padding-left:16px}.goal-top h2{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">✦</div>FocusFlow</div>
+  <div class="header-right"><span class="date">我的成長空間</span><div class="avatar">我</div></div>
+</header>
+<section class="welcome">
+  <div><div class="eyebrow">My journey · 我的目標</div><h1>一步一步，走向想成為的自己。</h1><p>把大目標拆成小任務，讓每一份努力都看得見。</p></div>
+  <button class="btn" id="addTaskBtn">＋ 新增任務</button>
+</section>
+<section class="panel vision" id="vision">
+  <div class="vision-head"><div><h3>我的願景板</h3><p>放上代表目標的畫面，提醒自己為什麼出發。</p></div><button class="btn" id="addImageBtn">＋ 上傳圖片</button></div>
+  <input type="file" id="imageInput" accept="image/*" multiple hidden>
+  <div class="vision-grid" id="visionGrid"></div>
+  <p class="vision-status" id="visionStatus" role="status"></p>
+</section>
+<div class="layout">
+  <main class="panel main-panel">
+    <div class="goal-top">
+      <div><span class="tag">進行中的目標</span><h2 id="goalTitle">完成 FocusFlow MVP</h2><p>建立一個能幫助使用者持續實現目標的產品</p></div>
+      <button class="edit" id="editGoal">✎ 編輯目標</button>
+    </div>
+    <div class="progress-area">
+      <div class="progress-line"><div><span>整體完成度</span><br><strong id="overall">22%</strong></div><span id="progressText">2 / 9 個任務完成</span></div>
+      <div class="bar"><i id="overallBar" style="width:22%"></i></div>
+      <div class="stats"><div class="stat"><b id="doneCount">2</b>已完成</div><div class="stat"><b id="leftCount">7</b>待完成</div><div class="stat"><b id="mileCount">0/3</b>已完成階段</div></div>
+    </div>
+    <div class="section-heading"><h3>專案里程碑</h3><span>依照階段逐步前進</span></div>
+    <div id="milestones"></div>
+    <button class="add-mile" id="addMileBtn">＋ 新增里程碑</button>
+  </main>
+  <aside class="side">
+    <section class="next-card"><div class="eyebrow">NEXT STEP · 下一步</div><h3 id="nextTitle">完成目標 CRUD API</h3><p id="nextDesc">第一階段：基礎建置 · 把下一步做好就很棒了。</p><button class="btn" id="completeNext">完成這項任務　→</button></section>
+    <section class="panel"><h3 class="side-title">目前的累積</h3><div class="metric-grid"><div class="metric"><b id="metricDone">2</b><span>完成任務</span></div><div class="metric"><b id="metricMile">0</b><span>完成里程碑</span></div><div class="metric"><b id="metricPercent">22%</b><span>目標完成度</span></div><div class="metric"><b id="metricRemain">7</b><span>剩餘任務</span></div></div></section>
+    <section class="panel"><h3 class="side-title">你的成長樹</h3><div class="tree-wrap"><svg class="tree" viewBox="0 0 220 150" role="img" aria-label="代表持續成長的樹"><path d="M108 135 Q112 104 109 76 M109 104 Q82 88 65 65 M110 92 Q135 73 153 48 M108 78 Q94 56 91 35" fill="none" stroke="#8b6747" stroke-width="8" stroke-linecap="round"/><path d="M108 133 L108 145" stroke="#8b6747" stroke-width="8" stroke-linecap="round"/><g fill="#79b98d"><circle cx="63" cy="58" r="24"/><circle cx="91" cy="34" r="27"/><circle cx="151" cy="43" r="25"/><circle cx="111" cy="69" r="31"/></g><g fill="#b6d9a9"><circle cx="51" cy="48" r="8"/><circle cx="83" cy="21" r="8"/><circle cx="142" cy="31" r="8"/><circle cx="101" cy="57" r="9"/></g><path d="M45 140 Q108 130 175 140" fill="none" stroke="#c4d9c9" stroke-width="3" stroke-linecap="round"/></svg></div><div class="tree-caption">每完成一個小任務，<b>成長就多一點。</b><br>你的努力都會留下紀錄。</div></section>
+    <section class="panel"><h3 class="side-title">FocusFlow 的設計理念</h3><p class="tip">不需要每天都完美。當你暫停、調整步伐，之前累積的努力依然存在。<b>重要的是，知道下一步在哪裡。</b></p></section>
+  </aside>
+</div>
+
+<footer>FocusFlow · Make progress visible, one step at a time.</footer>
+</div>
+<div class="modal-backdrop" id="modal">
+  <div class="modal"><h3 id="modalTitle">新增任務</h3><p id="modalHint">把下一個可執行的小步驟寫下來。</p><input id="taskInput" maxlength="60" aria-label="名稱"><input id="descInput" maxlength="80" placeholder="簡短說明（選填）" aria-label="里程碑說明"><select id="stageSelect" aria-label="所屬里程碑"></select><div class="dates" id="dateFields"><label>開始日期<input type="date" id="startInput"></label><label>結束日期<input type="date" id="endInput"></label></div><p class="form-error" id="formError" role="alert"></p><div class="modal-actions"><button class="btn light" id="cancelModal">取消</button><button class="btn" id="saveModal">儲存</button></div></div>
+</div>
+<div class="modal-backdrop" id="confirmBox"><div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmText"><h3>確認刪除</h3><p id="confirmText"></p><div class="modal-actions"><button class="btn light" id="confirmNo">取消</button><button class="btn" id="confirmYes" style="background:#b0483a">刪除</button></div></div></div>
+<div class="lightbox" id="lightbox"><img id="lightboxImg" alt="願景圖片放大檢視"></div>
+<script>
+const defaults=[
+ ["基礎建置","建立專案基礎與資料庫",["完成 Spring Boot 專案初始化","建立 PostgreSQL 資料庫","完成目標 CRUD API"]],
+ ["核心功能","讓使用者能拆解並管理目標",["建立里程碑管理功能","建立任務管理功能","完成進度自動計算"]],
+ ["產品整合","讓使用者看見努力與成果",["建立進度儀表板","整合時間紀錄功能","完成 MVP 測試"]]
+];
+const $=id=>document.getElementById(id);
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const STORE="focusflow-data";
+let stages=defaults.map(([title,desc],i)=>({id:"s"+i,title,desc}));
+let tasks=defaults.flatMap(([,,list],i)=>list.map((name,ti)=>({name,stageId:"s"+i,done:i===0&&ti<2})));
+try{const saved=JSON.parse(localStorage.getItem(STORE));if(saved){stages=saved.stages;tasks=saved.tasks;$("goalTitle").textContent=saved.goal}}catch(e){}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify({stages,tasks,goal:$("goalTitle").textContent}))}catch(e){}};
+const openIds=new Set(stages.length?[stages[0].id]:[]);
+let modalMode="task", editingId=null, editingTask=null;
+const label=s=>`第 ${stages.indexOf(s)+1} 階段：${s.title}`;
+const tasksOf=s=>tasks.filter(t=>t.stageId===s.id);
+// 下一步依里程碑順序挑選
+const nextTask=()=>stages.flatMap(tasksOf).find(t=>!t.done);
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const shortDate=v=>(v.slice(0,4)===today().slice(0,4)?v.slice(5):v).replaceAll("-","/");
+// 顯示期間與狀態；parent 為所屬里程碑，用來提醒任務超出期間
+function when(item,done,parent){
+ const {start,end}=item;if(!start&&!end)return "";
+ let text=start&&end?`${shortDate(start)} – ${shortDate(end)}`:start?`${shortDate(start)} 開始`:`${shortDate(end)} 截止`, cls="";
+ const now=today();
+ if(!done){
+   if(end&&end<now){text+=" · 已逾期";cls="late"}
+   else if(end===now){text+=" · 今天截止";cls="warn"}
+   else if(start&&start>now)text+=" · 尚未開始";
+ }
+ if(parent&&[start,end].some(d=>d&&((parent.start&&d<parent.start)||(parent.end&&d>parent.end)))){text+=" · 超出里程碑期間";cls=cls||"warn"}
+ return `<small class="when ${cls}">${text}</small>`;
+}
+function render(){
+ const done=tasks.filter(t=>t.done).length, total=tasks.length, pct=total?Math.round(done/total*100):0;
+ const completed=stages.filter(s=>{const l=tasksOf(s);return l.length&&l.every(t=>t.done)}).length;
+ $("overall").textContent=pct+"%";$("overallBar").style.width=pct+"%";$("progressText").textContent=`${done} / ${total} 個任務完成`;
+ $("doneCount").textContent=done;$("leftCount").textContent=total-done;$("mileCount").textContent=completed+"/"+stages.length;
+ $("metricDone").textContent=done;$("metricMile").textContent=completed;$("metricPercent").textContent=pct+"%";$("metricRemain").textContent=total-done;
+ $("milestones").innerHTML=stages.map(s=>{
+   const list=tasksOf(s), n=list.filter(t=>t.done).length, p=list.length?Math.round(n/list.length*100):0;
+   return `<section class="milestone ${openIds.has(s.id)?"open":""}" data-id="${s.id}"><div class="mile-head"><div class="mile-icon">◇</div><div class="mile-info"><h4>${escapeHtml(label(s))}</h4><p>${escapeHtml(s.desc)}</p>${when(s,list.length>0&&n===list.length)}</div><div class="mile-percent">${p}%<small>${n}/${list.length} 任務</small></div><div class="chevron">⌄</div></div><div class="mile-body"><div class="mini-bar"><i style="width:${p}%"></i></div><div class="task-list">${list.map(t=>`<div class="task ${t.done?"done":""}"><button class="task-btn drag" data-i="${tasks.indexOf(t)}" title="拖曳移動" aria-label="拖曳移動任務（也可用上下方向鍵）">⠿</button><label><input type="checkbox" data-task="${tasks.indexOf(t)}" ${t.done?"checked":""}><span><span class="name">${escapeHtml(t.name)}</span>${when(t,t.done,s)}</span></label>${[["editTask","✎","編輯任務",false],["delTask","✕","刪除任務",false]].map(([act,icon,tip,off])=>`<button class="task-btn" data-act="${act}" data-i="${tasks.indexOf(t)}" title="${tip}" aria-label="${tip}" ${off?"disabled":""}>${icon}</button>`).join("")}</div>`).join("")}</div><div class="empty-tasks">還沒有任務，可新增，或把任務拖曳到這裡。</div><div class="mile-actions"><button class="edit" data-act="addTask">＋ 任務</button><button class="edit" data-act="edit">✎ 編輯</button><button class="edit danger" data-act="delete">刪除</button></div></div></section>`;
+ }).join("");
+ document.querySelectorAll("[data-task]").forEach(el=>el.addEventListener("change",e=>{tasks[+e.target.dataset.task].done=e.target.checked;save();render()}));
+ const next=nextTask();
+ $("nextTitle").textContent=next?next.name:total?"所有任務都完成了！":"新增第一個任務吧";
+ $("nextDesc").textContent=next?label(stages.find(s=>s.id===next.stageId))+" · 把下一步做好就很棒了。":total?"你已經完成這個目標，值得好好慶祝。":"把目標拆成可以執行的小步驟。";
+ $("completeNext").disabled=!next;$("completeNext").style.opacity=next?"1":".55";
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("completeNext").addEventListener("click",()=>{const t=nextTask();if(t){t.done=true;save();render()}});
+$("milestones").addEventListener("click",async e=>{
+ const card=e.target.closest(".milestone");if(!card)return;
+ const s=stages.find(x=>x.id===card.dataset.id), act=e.target.dataset.act;
+ const t=tasks[e.target.dataset.i];
+ if(act==="editTask")openModal("editTask",t);
+ else if(act==="delTask"){
+   if(!await askConfirm(`確定刪除任務「${t.name}」嗎？`))return;
+   tasks=tasks.filter(x=>x!==t);save();render();
+ }else if(act==="addTask"){openModal("task");$("stageSelect").value=s.id}
+ else if(act==="edit")openModal("editMile",s);
+ else if(act==="delete"){
+   const n=tasksOf(s).length;
+   if(!await askConfirm(`確定刪除「${s.title}」嗎？${n?`裡面的 ${n} 個任務也會一起刪除。`:""}`))return;
+   stages=stages.filter(x=>x!==s);tasks=tasks.filter(t=>t.stageId!==s.id);save();render();
+ }else if(e.target.closest(".mile-head")){card.classList.toggle("open")?openIds.add(s.id):openIds.delete(s.id)}
+});
+// ===== 拖曳排序與搬移任務 =====
+let dragRow=null;
+// 依畫面上的順序與所在里程碑更新資料
+function commitOrder(){
+ tasks=[...document.querySelectorAll(".milestone")].flatMap(card=>[...card.querySelectorAll(".drag")].map(el=>{
+   const t=tasks[el.dataset.i];t.stageId=card.dataset.id;return t;
+ }));
+ save();render();
+}
+function onDragMove(e){
+ if(e.clientY<60)scrollBy(0,-12);else if(e.clientY>innerHeight-60)scrollBy(0,12);
+ const el=document.elementFromPoint(e.clientX,e.clientY), card=el?.closest(".milestone");
+ if(!card)return;
+ const row=el.closest(".task"), list=card.querySelector(".task-list");
+ if(row){
+   if(row===dragRow)return;
+   const r=row.getBoundingClientRect();
+   row.parentNode.insertBefore(dragRow,e.clientY<r.top+r.height/2?row:row.nextSibling);
+ }else if(!list.contains(dragRow)){
+   // 移到另一個里程碑的標題或空白處：自動展開並放到最後
+   card.classList.add("open");openIds.add(card.dataset.id);list.appendChild(dragRow);
+ }
+}
+function endDrag(commit){
+ if(!dragRow)return;
+ dragRow=null;document.body.classList.remove("sorting");
+ removeEventListener("pointermove",onDragMove);
+ commit?commitOrder():render();
+}
+$("milestones").addEventListener("pointerdown",e=>{
+ const handle=e.target.closest(".drag");if(!handle||e.button!==0||dragRow)return;
+ e.preventDefault();
+ dragRow=handle.closest(".task");dragRow.classList.add("moving");document.body.classList.add("sorting");
+ addEventListener("pointermove",onDragMove);
+});
+addEventListener("pointerup",()=>endDrag(true));
+addEventListener("pointercancel",()=>endDrag(false));
+addEventListener("keydown",e=>{if(e.key==="Escape")endDrag(false)});
+// 鍵盤操作：把手取得焦點後按上下方向鍵排序
+$("milestones").addEventListener("keydown",e=>{
+ const handle=e.target.closest(".drag");if(!handle||!["ArrowUp","ArrowDown"].includes(e.key))return;
+ e.preventDefault();
+ const row=handle.closest(".task"), up=e.key==="ArrowUp", other=up?row.previousElementSibling:row.nextElementSibling;
+ if(!other)return;
+ row.parentNode.insertBefore(row,up?other:other.nextSibling);
+ const t=tasks[handle.dataset.i];commitOrder();
+ document.querySelector(`.drag[data-i="${tasks.indexOf(t)}"]`).focus();
+});
+let confirmDone=null;
+function askConfirm(message){
+ confirmDone?.(false);
+ $("confirmText").textContent=message;$("confirmBox").classList.add("show");$("confirmNo").focus();
+ return new Promise(resolve=>confirmDone=ok=>{$("confirmBox").classList.remove("show");confirmDone=null;resolve(ok)});
+}
+$("confirmYes").addEventListener("click",()=>confirmDone?.(true));
+$("confirmNo").addEventListener("click",()=>confirmDone?.(false));
+$("confirmBox").addEventListener("click",e=>{if(e.target===$("confirmBox"))confirmDone?.(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")confirmDone?.(false)});
+const modalText={
+ task:["新增任務","把下一個可執行的小步驟寫下來。","例如：完成登入 API"],
+ goal:["編輯目標","為這個目標取一個清楚的名稱。","例如：完成 FocusFlow MVP"],
+ addMile:["新增里程碑","為下一個階段取個名稱。","例如：上線與回饋"],
+ editTask:["編輯任務","修改名稱，或移到其他里程碑。","任務名稱"],
+ editMile:["編輯里程碑","修改這個階段的名稱與說明。","里程碑名稱"]
+};
+function openModal(mode,s){
+ if(mode==="task"&&!stages.length)mode="addMile";
+ modalMode=mode;editingId=s?.id;editingTask=mode==="editTask"?s:null;
+ const [title,hint,ph]=modalText[mode];
+ $("modalTitle").textContent=title;$("modalHint").textContent=hint;$("taskInput").placeholder=ph;
+ $("taskInput").value=mode==="goal"?$("goalTitle").textContent:s?(s.title??s.name):"";
+ $("descInput").hidden=!mode.endsWith("Mile");$("descInput").value=s?.desc??"";
+ $("stageSelect").hidden=!["task","editTask"].includes(mode);
+ $("dateFields").hidden=mode==="goal";$("startInput").value=s?.start??"";$("endInput").value=s?.end??"";
+ $("formError").textContent="";$("endInput").min=$("startInput").value;
+ $("stageSelect").replaceChildren(...stages.map(x=>new Option(label(x),x.id)));
+ const current=editingTask?.stageId??nextTask()?.stageId;if(current)$("stageSelect").value=current;
+ $("modal").classList.add("show");$("taskInput").focus();
+}
+$("addTaskBtn").addEventListener("click",()=>openModal("task"));$("editGoal").addEventListener("click",()=>openModal("goal"));
+$("addMileBtn").addEventListener("click",()=>openModal("addMile"));
+$("cancelModal").addEventListener("click",()=>$("modal").classList.remove("show"));
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
+$("saveModal").addEventListener("click",()=>{
+ const value=$("taskInput").value.trim(), desc=$("descInput").value.trim();if(!value){$("formError").textContent="請先輸入名稱。";return}
+ const start=$("startInput").value, end=$("endInput").value;
+ if(modalMode!=="goal"&&start&&end&&end<start){$("formError").textContent="結束日期不能早於開始日期。";return}
+ if(modalMode==="goal")$("goalTitle").textContent=value;
+ else if(modalMode==="task"){const stageId=$("stageSelect").value;tasks.push({name:value,stageId,start,end,done:false});openIds.add(stageId)}
+ else if(modalMode==="editTask"){
+   const stageId=$("stageSelect").value;Object.assign(editingTask,{name:value,start,end});
+   if(stageId!==editingTask.stageId){tasks=tasks.filter(x=>x!==editingTask);editingTask.stageId=stageId;tasks.push(editingTask);openIds.add(stageId)}
+ }
+ else if(modalMode==="addMile"){const id=newId();stages.push({id,title:value,desc,start,end});openIds.add(id)}
+ else Object.assign(stages.find(s=>s.id===editingId),{title:value,desc,start,end});
+ $("modal").classList.remove("show");save();render();
+});
+$("startInput").addEventListener("change",()=>$("endInput").min=$("startInput").value);
+["taskInput","descInput"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing)$("saveModal").click()}));
+
+// ===== 願景板：圖片存在瀏覽器的 IndexedDB =====
+let visions=[], dbPromise=null;
+function openDB(){
+ return dbPromise||=new Promise((resolve,reject)=>{
+   const req=indexedDB.open("focusflow",1);
+   req.onupgradeneeded=()=>req.result.createObjectStore("visions",{keyPath:"id"});
+   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function dbRun(mode,action){
+ const db=await openDB();
+ return new Promise((resolve,reject)=>{
+   const tx=db.transaction("visions",mode), req=action(tx.objectStore("visions"));
+   tx.oncomplete=()=>resolve(req.result);tx.onerror=tx.onabort=()=>reject(tx.error);
+ });
+}
+const showStatus=msg=>$("visionStatus").textContent=msg;
+const saveVision=v=>dbRun("readwrite",s=>s.put({id:v.id,blob:v.blob,caption:v.caption})).catch(()=>showStatus("無法儲存到瀏覽器，重新整理後這次的變更會消失。"));
+// 縮小圖片（最長邊 1600px），避免佔用太多空間
+async function shrink(file){
+ const bmp=await createImageBitmap(file);
+ const scale=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+ const canvas=document.createElement("canvas");
+ canvas.width=Math.max(1,Math.round(bmp.width*scale));canvas.height=Math.max(1,Math.round(bmp.height*scale));
+ canvas.getContext("2d").drawImage(bmp,0,0,canvas.width,canvas.height);bmp.close();
+ return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error("toBlob")),"image/webp",.85));
+}
+async function addImages(files){
+ showStatus("");let failed=0;
+ for(const file of files){
+   try{
+     if(!file.type.startsWith("image/"))throw new Error("type");
+     const blob=await shrink(file);
+     const v={id:Date.now()+"-"+Math.random().toString(36).slice(2),blob,caption:"",url:URL.createObjectURL(blob)};
+     visions.push(v);renderVisions();await saveVision(v);
+   }catch(e){failed++}
+ }
+ if(failed)showStatus(`有 ${failed} 個檔案無法加入，請改用 JPG、PNG 或 WebP 圖片。`);
+}
+function renderVisions(){
+ const grid=$("visionGrid");grid.innerHTML="";
+ visions.forEach(v=>{
+   const card=document.createElement("div");card.className="vision-card";
+   card.innerHTML=`<button class="thumb" aria-label="放大圖片"><img alt="願景圖片"></button><button class="vision-remove" aria-label="刪除圖片">✕</button><input maxlength="40" placeholder="寫一句話…">`;
+   card.querySelector("img").src=v.url;
+   const caption=card.querySelector("input");caption.value=v.caption;
+   caption.addEventListener("change",()=>{v.caption=caption.value.trim();saveVision(v)});
+   card.querySelector(".thumb").addEventListener("click",()=>{$("lightboxImg").src=v.url;$("lightbox").classList.add("show")});
+   card.querySelector(".vision-remove").addEventListener("click",async()=>{
+     if(!await askConfirm("要從願景板移除這張圖片嗎？"))return;
+     visions=visions.filter(x=>x!==v);URL.revokeObjectURL(v.url);renderVisions();
+     try{await dbRun("readwrite",s=>s.delete(v.id))}catch(e){showStatus("無法從瀏覽器刪除，重新整理後圖片可能再次出現。")}
+   });
+   grid.appendChild(card);
+ });
+ if(!visions.length){
+   const drop=document.createElement("div");drop.className="vision-drop";
+   drop.innerHTML="<b>＋ 加入第一張願景圖片</b>點擊這裡，或把圖片拖曳進來";
+   drop.addEventListener("click",()=>$("imageInput").click());grid.appendChild(drop);
+ }
+}
+$("addImageBtn").addEventListener("click",()=>$("imageInput").click());
+$("imageInput").addEventListener("change",async e=>{const files=[...e.target.files];e.target.value="";await addImages(files)});
+$("vision").addEventListener("dragover",e=>{e.preventDefault();$("vision").classList.add("dragging")});
+$("vision").addEventListener("dragleave",e=>{if(!$("vision").contains(e.relatedTarget))$("vision").classList.remove("dragging")});
+$("vision").addEventListener("drop",e=>{e.preventDefault();$("vision").classList.remove("dragging");addImages([...e.dataTransfer.files])});
+$("lightbox").addEventListener("click",()=>$("lightbox").classList.remove("show"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("lightbox").classList.remove("show")});
+renderVisions();
+dbRun("readonly",s=>s.getAll()).then(rows=>{visions=rows.map(r=>({...r,url:URL.createObjectURL(r.blob)})).concat(visions);renderVisions()}).catch(()=>showStatus("這個環境無法儲存圖片，重新整理後會消失。"));
+render();
+</script>
+</body>
+</html>
